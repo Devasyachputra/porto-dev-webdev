@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #0c0d10;
+  --color-surface: #14161b;
+  --color-secondary: #181a20;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.12);
+  --color-cta: #eceef2;
+  --color-cta-hover: #ffffff;
+  --color-secondary-fg: #d1d5db;
+  --color-accent: #7b96b2;
+  --color-accent-hover: #96aec7;
+  --color-accent-tint: rgba(123, 150, 178, 0.12);
+  --color-status: #65a384;
+  --color-foreground: #f1f3f5;
+  --color-muted: #8b92a0;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --animate-flash: flash 1.4s ease-out;
+
+  @keyframes flash {
+    0% {
+      box-shadow: 0 0 0 0 rgb(123 150 178 / 0.35);
+    }
+    100% {
+      box-shadow: 0 0 0 12px rgb(123 150 178 / 0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+
+  ::selection {
+    background-color: rgb(123 150 178 / 0.28);
+    color: #f1f3f5;
+  }
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
